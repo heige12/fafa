@@ -4,28 +4,31 @@ allow-lan: true
 mode: rule
 log-level: info
 proxies:
-- name: 🇬🇷 GR 01 - xiaohe
-  type: vmess
-  server: 82.47.179.17
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
+- name: 🇸🇮 SI 01 - xiaohe
+  type: vless
+  server: 157.90.163.56
+  port: 443
+  uuid: fc66f21f-419c-41ff-8753-2c4c96a29dfd
   udp: true
   tls: true
   skip-cert-verify: true
-  servername: 82.47.179.17
+  servername: nam.node-37.ir
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: nam.node-37.ir
 proxy-groups:
 - name: PROXIES
   type: select
   proxies:
   - AUTO
-  - 🇬🇷 GR 01 - xiaohe
+  - 🇸🇮 SI 01 - xiaohe
 - name: AUTO
   type: url-test
   url: https://www.google.com/generate_204
   interval: 300
   proxies:
-  - 🇬🇷 GR 01 - xiaohe
+  - 🇸🇮 SI 01 - xiaohe
 rules:
 - MATCH,PROXIES
